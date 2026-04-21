@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web & Social Media Analytics — 100 Question Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #181b22;
+  --border: #1e2230;
+  --border2: #252a3a;
+  --red: #e03131;
+  --red-dark: #b52424;
+  --gold: #e6a817;
+  --gold-light: #ffc94d;
+  --green: #2f9e44;
+  --text: #e8eaf0;
+  --text2: #9399a8;
+  --correct: #2f9e44;
+  --wrong: #e03131;
+  --r: 12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  padding:0 0 80px;
+}
+
+/* ── HERO ── */
+.hero{
+  background:linear-gradient(160deg,#12060a 0%,#0a0c10 60%);
+  border-bottom:1px solid var(--border);
+  padding:48px 24px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% -10%,rgba(224,49,49,.18),transparent);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;
+  background:rgba(230,168,23,.1);
+  border:1px solid rgba(230,168,23,.3);
+  color:var(--gold);
+  font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 14px;border-radius:99px;margin-bottom:18px;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.6rem,4vw,2.8rem);
+  font-weight:800;line-height:1.15;
+  background:linear-gradient(120deg,#fff 40%,var(--gold-light));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.hero p{font-size:.9rem;color:var(--text2);max-width:520px;margin:0 auto;}
+
+/* ── STICKY NAV ── */
+.sticky-bar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,12,16,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:10px 24px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.chips{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.chip{
+  padding:5px 14px;border-radius:99px;
+  font-size:.78rem;font-weight:600;
+  border:1px solid var(--border2);
+  background:var(--surface);
+}
+.chip.c-right{border-color:rgba(47,158,68,.4);color:var(--correct);}
+.chip.c-wrong{border-color:rgba(224,49,49,.4);color:var(--wrong);}
+.chip.c-rem{border-color:rgba(230,168,23,.35);color:var(--gold);}
+.chip.c-total{border-color:var(--border2);color:var(--text2);}
+.pbar-wrap{
+  width:100%;height:5px;background:var(--border2);border-radius:99px;margin-top:6px;overflow:hidden;
+}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .4s ease;}
+
+/* ── CONTENT ── */
+.content{max-width:860px;margin:0 auto;padding:32px 20px 0;}
+
+/* ── SECTION HEADER ── */
+.section-title{
+  font-family:'Syne',sans-serif;
+  font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);
+  padding:10px 16px;
+  background:rgba(230,168,23,.05);
+  border:1px solid rgba(230,168,23,.15);
+  border-radius:8px;
+  margin:36px 0 18px;
+}
+
+/* ── QUESTION CARD ── */
+.q-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:24px 22px 20px;
+  margin-bottom:14px;
+  transition:border-color .25s;
+}
+.q-card.state-correct{border-color:rgba(47,158,68,.5);}
+.q-card.state-wrong{border-color:rgba(224,49,49,.45);}
+
+.q-meta{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+}
+.q-num-badge{
+  font-size:.68rem;font-weight:700;
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  color:var(--text2);
+  padding:3px 10px;border-radius:99px;
+  white-space:nowrap;
+}
+.q-tag{
+  font-size:.65rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--gold);opacity:.7;
+}
+.q-text{
+  font-size:.97rem;font-weight:500;line-height:1.65;
+  margin-bottom:16px;color:var(--text);
+}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--surface2);
+  border:1px solid var(--border2);
+  border-radius:9px;padding:11px 15px;
+  cursor:pointer;transition:all .18s;
+  font-size:.88rem;color:var(--text);
+  font-family:'DM Sans',sans-serif;text-align:left;
+  line-height:1.45;
+}
+.opt:hover:not(:disabled){background:#1e2230;border-color:var(--gold);transform:translateX(3px);}
+.opt:disabled{cursor:default;}
+.opt-letter{
+  min-width:26px;height:26px;border-radius:6px;
+  background:#1e2230;color:var(--text2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;flex-shrink:0;margin-top:1px;
+  transition:all .2s;
+}
+.opt.is-correct{background:rgba(47,158,68,.12);border-color:rgba(47,158,68,.55);}
+.opt.is-correct .opt-letter{background:var(--correct);color:#fff;}
+.opt.is-wrong{background:rgba(224,49,49,.1);border-color:rgba(224,49,49,.5);}
+.opt.is-wrong .opt-letter{background:var(--wrong);color:#fff;}
+.opt.is-dim{opacity:.38;}
+
+/* ── EXPLANATION ── */
+.expl{
+  display:none;
+  margin-top:12px;
+  padding:12px 15px;
+  background:rgba(230,168,23,.06);
+  border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  font-size:.85rem;line-height:1.7;
+  color:rgba(232,234,240,.78);
+}
+.expl.show{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.expl strong{color:var(--gold-light);}
+
+/* ── RESULT ── */
+.result-box{
+  display:none;
+  text-align:center;
+  background:linear-gradient(135deg,#12060a,var(--surface));
+  border:1px solid var(--gold);
+  border-radius:16px;
+  padding:52px 32px;
+  margin-top:40px;
+}
+.result-box.show{display:block;animation:fadeUp .5s ease;}
+.result-score{
+  font-family:'Syne',sans-serif;
+  font-size:5rem;font-weight:800;
+  color:var(--gold-light);line-height:1;
+}
+.result-grade{font-size:1.4rem;font-weight:600;margin:12px 0 8px;}
+.result-msg{font-size:.9rem;color:var(--text2);max-width:400px;margin:0 auto 28px;}
+.result-stats{
+  display:flex;justify-content:center;gap:24px;margin-bottom:32px;flex-wrap:wrap;
+}
+.rst-chip{
+  padding:10px 20px;border-radius:10px;
+  font-weight:600;font-size:.85rem;
+}
+.rst-chip.r-c{background:rgba(47,158,68,.15);color:var(--correct);border:1px solid rgba(47,158,68,.3);}
+.rst-chip.r-w{background:rgba(224,49,49,.12);color:var(--wrong);border:1px solid rgba(224,49,49,.3);}
+.restart{
+  background:var(--red);border:none;
+  padding:14px 40px;border-radius:10px;
+  color:#fff;font-family:'Syne',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.restart:hover{transform:scale(1.04);box-shadow:0 8px 28px rgba(224,49,49,.35);}
+
+@media(max-width:500px){
+  .q-text{font-size:.92rem;}
+  .opt{font-size:.83rem;}
+  .hero{padding:36px 16px 30px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Midterm Exam Prep</div>
+  <h1>Web &amp; Social Media Analytics</h1>
+  <p>100 Multiple Choice Questions — Full Coverage of Chapters 1 &amp; 2 · Prepared by Abdullah Hussien</p>
+</div>
+
+<div class="sticky-bar">
+  <div class="chips">
+    <span class="chip c-total" id="chip-total">0 / 100 answered</span>
+    <span class="chip c-right" id="chip-right">✔ 0 correct</span>
+    <span class="chip c-wrong" id="chip-wrong">✘ 0 wrong</span>
+    <span class="chip c-rem"  id="chip-rem">100 remaining</span>
+  </div>
+  <div class="pbar-wrap"><div class="pbar-fill" id="pbar" style="width:0%"></div></div>
+</div>
+
+<div class="content" id="quiz-area"></div>
+<div class="result-box" id="result-box">
+  <div class="result-score" id="r-score"></div>
+  <div class="result-grade" id="r-grade"></div>
+  <div class="result-stats">
+    <div class="rst-chip r-c" id="r-correct"></div>
+    <div class="rst-chip r-w" id="r-wrong"></div>
+  </div>
+  <p class="result-msg" id="r-msg"></p>
+  <button class="restart" onclick="restart()">↺ Restart Quiz</button>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // ═══════════════════════════════════════════════════
+  // CHAPTER 1 — LOOKING FOR DATA IN ALL THE RIGHT PLACES
+  // ═══════════════════════════════════════════════════
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"Who is credited with coining the phrase 'garbage in, garbage out' around 1964?",
+   opts:["Charles Babbage","George Fuechsel","Alan Turing","Robert Staughton Lynd"],
+   ans:1,
+   exp:"<strong>George Fuechsel</strong> is credited with coining 'garbage in, garbage out.' He taught programming classes emphasizing that students must verify their data and code to ensure valid results."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"What does the principle 'garbage in, garbage out' mean in data analytics?",
+   opts:["Large datasets always produce better results","If you use the wrong data, the results will be wrong or inaccurate","Unstructured data is always garbage","You should collect as much data as possible regardless of quality"],
+   ans:1,
+   exp:"The principle means that <strong>wrong input data produces wrong output results</strong>. Simply stated, if you use the wrong data, the results will be wrong (or worse, inaccurate)."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"What is 'Data Identification' in the context of social media analytics?",
+   opts:["Encrypting data to protect privacy","The process of identifying the subset of available data to focus on for an analysis","Publishing data on social media platforms","Deleting irrelevant data from databases"],
+   ans:1,
+   exp:"<strong>Data Identification</strong> is the process of identifying the subset of available data to focus on for an analysis. A key element is taking time to understand the desired outcomes before choosing a data source."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"In the Value Pyramid, what is the correct order from bottom to top?",
+   opts:["Wisdom → Knowledge → Information → Filtered Data → Noisy Data","Noisy Data → Filtered Data → Information → Knowledge → Wisdom","Information → Data → Knowledge → Wisdom → Insight","Data → Filtered Data → Information → Wisdom → Knowledge"],
+   ans:1,
+   exp:"The pyramid from bottom (lowest value) to top (highest value) is: <strong>Noisy Data → Filtered Data → Information → Knowledge → Wisdom</strong>. Value increases as you move up."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"How is 'data' best described in terms of the Value Pyramid?",
+   opts:["The highest level of abstraction","The lowest level of abstraction from which information and knowledge can be derived","Equivalent to knowledge","The final product of any analysis"],
+   ans:1,
+   exp:"Data is the <strong>lowest level of abstraction</strong> in the pyramid. Unprocessed data (numbers, characters, phrases) by itself conveys no meaningful information; it must be processed to become useful."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"What is 'unprocessed data' also referred to as in the textbook?",
+   opts:["Wisdom","Filtered Data","Observations","Structured Records"],
+   ans:2,
+   exp:"Unprocessed data — a collection of numbers, characters, and phrases — is described as <strong>'observations'</strong> that are somewhat random and by themselves convey no meaningful information."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"How is 'information' defined in the context of the Value Pyramid?",
+   opts:["Raw unprocessed data","Data that has been processed in such a way as to be meaningful to someone","The highest level of decision-making","Any data stored in a database"],
+   ans:1,
+   exp:"<strong>Information</strong> is simply data that has been processed in such a way as to be meaningful to someone or something. It contains meaning, whereas raw data does not."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"How is 'wisdom' defined in the textbook?",
+   opts:["A large collection of raw data","The ability to think and act using derived knowledge, experiences, common sense, and insight","A synonym for knowledge","The first step in data analysis"],
+   ans:1,
+   exp:"<strong>Wisdom</strong> is the ability to think and act using derived knowledge as well as one's set of experiences, common sense, and insight — it is the pinnacle of the Value Pyramid."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"In the real project example using the Value Pyramid, what did 'Wisdom' conclude?",
+   opts:["The product was very popular in the marketplace","Our marketing campaign for this particular brand of machines is really not working","Social media had no impact on the product","The marketing messages were being picked up by the marketplace"],
+   ans:1,
+   exp:"At the Wisdom level, the conclusion was: <strong>'Our marketing campaign for this particular brand of machines is really not working'</strong> because the marketplace wasn't picking up the message and engaging with it."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"According to the Merriam-Webster dictionary as cited in the book, knowledge is best described as:",
+   opts:["The ability to predict future events","The fact or condition of knowing something with familiarity gained through experience or association","A collection of organized data points","The result of running analytics on social media"],
+   ans:1,
+   exp:"The book cites Merriam-Webster defining knowledge as: <strong>'the fact or condition of knowing something with familiarity gained through experience or association'</strong> — this familiarity allows better decisions."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"What are the three key steps in the Data Identification Process?",
+   opts:["Collect, Store, Publish","What content? Whose comments? What time window?","Search, Filter, Visualize","Identify sources, Translate, Analyze"],
+   ans:1,
+   exp:"The three steps are: <strong>Step 1</strong> — What content are we interested in? <strong>Step 2</strong> — Whose comments are we interested in? <strong>Step 3</strong> — What window of time are we interested in?"},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"In the Malala Yousafzai example, what research question was posed?",
+   opts:["How many Twitter followers did Malala have?","What is the reaction of the general population to Malala in the Western media?","What is Malala's view on education in Pakistan?","How many news articles were written about Malala?"],
+   ans:1,
+   exp:"The question was: <strong>'What is the reaction of the general population to Malala, the young girl from Pakistan who defied Al Qaeda, in the Western media?'</strong> This illustrates how to define a focused research question."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"Why is the word 'relevant' so important in data identification?",
+   opts:["Because large datasets are always relevant","Because we want data that is directly applicable to the question we are trying to answer","Because relevance determines the size of the dataset","Because irrelevant data is always encrypted"],
+   ans:1,
+   exp:"The word <strong>'relevant'</strong> is critical because: garbage in, garbage out. We could pull data from 'everywhere' in the social media space, but we must ensure the data used in our analysis is relevant to the question we are trying to answer."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"What is 'bias' in data analysis?",
+   opts:["A technique for increasing sample size","A prejudice in favor of or against one thing, person, or group compared to another, usually in an unfair way","A method for filtering noisy data","A type of structured data"],
+   ans:1,
+   exp:"<strong>Bias</strong> is a prejudice in favor of or against one thing, person, or group compared with another, usually considered unfair. Being biased means having only one side of a story, making conclusions unreliable."},
+
+  {section:"Chapter 1 — Data Identification & Fundamentals",
+   q:"Why might comments from young girls be considered biased in the Malala analysis?",
+   opts:["They have no access to social media","They may be so impressed by the heroism of another girl that their comments may not be objective enough for the study","Their language is too informal for analysis","They represent too small a demographic"],
+   ans:1,
+   exp:"Young girls may be <strong>so impressed by the heroism</strong> in Malala's stance against an organization that their comments may not be objective enough for the study — demonstrating the concept of positive bias."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What are the 7 attributes of data discussed in Chapter 1?",
+   opts:["Size, Speed, Structure, Source, Sentiment, Region, Time","Structure, Language, Region, Type of Content, Venue, Time, Ownership","Format, Language, Location, Volume, Velocity, Variety, Veracity","Source, Language, Bias, Region, Volume, Time, Accuracy"],
+   ans:1,
+   exp:"The seven attributes are: <strong>Structure, Language, Region, Type of Content (blog, microblog, wiki, etc.), Venue, Time, and Ownership of data (Private, Public, Proprietary)</strong>."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is the simplest definition of 'structured data'?",
+   opts:["Data that is large in volume","Data that resides in a fixed field within a record or file, with content that is predictable and consistent","Data collected from social media platforms","Unorganized data that needs to be cleaned"],
+   ans:1,
+   exp:"<strong>Structured data</strong> resides in a fixed field within a record or file. Its content is so well-known that we can define 'columns' of elements and predict what the data looks like — commonly stored in relational databases or spreadsheets."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"Which of the following is an example of structured data?",
+   opts:["A collection of tweets about a Super Bowl ad","Free-form comments in a survey","Inventory records and sales forecasts","A blog post about a product"],
+   ans:2,
+   exp:"<strong>Inventory records and sales forecasts</strong> are structured data examples. They have well-defined columns and consistent rows that can be organized in a relational database — unlike free-form text."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is 'unstructured data'?",
+   opts:["Data that is stored in spreadsheets","Data that cannot be easily stored in a relational database because its format is unknown ahead of time","Data that is perfectly organized","Data from official government websites only"],
+   ans:1,
+   exp:"<strong>Unstructured data</strong> cannot be easily stored in a relational database because we have no way of knowing ahead of time what will be entered — like free-form survey comments or tweets."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"In the survey example, which part represents unstructured data?",
+   opts:["Multiple-choice question responses","Numerical ratings","Free-form open-ended comments","Yes/No checkbox answers"],
+   ans:2,
+   exp:"The <strong>open-ended (free-form) comments</strong> field is unstructured data because we have no way of knowing ahead of time what will be entered — it can be any string of characters."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"Why does language matter in social media analytics for sentiment analysis?",
+   opts:["All languages produce identical results in analytics tools","If the sentiment tool uses dictionary lookup, the language must be supported by those dictionaries","Language only matters for counting mentions","Language has no effect on analytics results"],
+   ans:1,
+   exp:"<strong>Language is critical for sentiment analysis</strong> because tools that detect sentiment using dictionary lookup of positive/negative terms require the language to be supported by those dictionaries. Unsupported languages produce inaccurate results."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"When might the language of a social media post NOT matter much?",
+   opts:["When analyzing the sentiment of product reviews","When the objective is only to count mentions of a brand (e.g., Coke vs. Pepsi) regardless of sentiment","When the project requires regional filtering","When detecting misinformation"],
+   ans:1,
+   exp:"If the goal is simply <strong>counting mentions</strong> (e.g., how many times is Coke vs. Pepsi mentioned), the exact language may not matter. But for sentiment analysis (positive/negative), language becomes very significant."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"Why is 'Region' an important attribute in data identification?",
+   opts:["Region only matters for government data","To ensure data included in analysis comes from the correct geographic area relevant to the research question","Region determines data ownership","Region affects data encryption requirements"],
+   ans:1,
+   exp:"<strong>Region</strong> ensures data is from the relevant geographic area. For example, if studying clean water issues in South Africa, data should come only from that region — unless you want a global perspective."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What challenge arises with Twitter when filtering by region?",
+   opts:["Twitter has no data available by region","Twitter uses location-aware technology on mobile devices but the amount of data is sometimes smaller than from non-mobile devices","Twitter blocks regional filtering entirely","Twitter only allows filtering by country code"],
+   ans:1,
+   exp:"Twitter uses <strong>location-aware technology on mobile devices</strong> which does regional filtering well, but the amount of data is sometimes smaller than from non-mobile devices — a limitation to consider."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is 'Type of Content' as a data attribute?",
+   opts:["Whether data is public or private","An attribute identifying varieties of content sources such as text, photos, audio, and video","The size of individual data records","The language of the content"],
+   ans:1,
+   exp:"<strong>Type of Content</strong> identifies different varieties of social media content sources including: Text, Photos/pictures, Audio, and Videos. Each type has unique challenges for manipulation and analysis."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What does 'data augmentation' mean in the context of audio/video content?",
+   opts:["Increasing the size of a dataset artificially","Preprocessing audio/video content by transcribing it into text so it can be treated like regular unstructured data","Adding more structured data to a dataset","Encrypting multimedia content"],
+   ans:1,
+   exp:"<strong>Data augmentation</strong> is a simple preprocessing step that takes audio/video content and transcribes it into text, where it can then be treated like regular unstructured data from Twitter, Facebook, or LinkedIn."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is a 'Venue' in the context of social media data?",
+   opts:["A physical location where data is stored","The platform or medium where content is generated and shared (e.g., news sites, LinkedIn, Twitter, blogs)","The time of day data is published","The file format of collected data"],
+   ans:1,
+   exp:"<strong>Venue</strong> refers to where content is generated and shared — news sites (CNN, Time), social networking sites (LinkedIn, Facebook), microblogging (Twitter), blogs (WordPress, Tumblr), and custom venues (government sites)."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"If you are analyzing sentiment about tennis players during a live match, which venue is most appropriate?",
+   opts:["LinkedIn","Government procurement websites","A microblogging site like Twitter","Academic journals"],
+   ans:2,
+   exp:"A <strong>microblogging site like Twitter</strong> is the best venue for real-time sentiment about tennis players during a match — because users post live reactions instantly, making it ideal for timely, event-driven analysis."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is 'Data at Rest'?",
+   opts:["Data that is being generated continuously in real time","Data that has been created and isn't changing or actively being added to","Data that is encrypted at rest","Data stored in mobile devices"],
+   ans:1,
+   exp:"<strong>Data at Rest</strong> has been created and isn't changing (or actively being added to). Example: analyzing Twitter content to determine which movie was most popular before the 2011 Academy Awards — the data already exists."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is 'Data in Motion'?",
+   opts:["Data transferred between servers","Real-time data that is created continuously and constantly","Archived data from previous years","Data that has been cleaned and filtered"],
+   ans:1,
+   exp:"<strong>Data in Motion</strong> is real-time data created continuously and constantly. Example: identifying shifting sentiment between two political candidates during a live presidential debate."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What is 'Near Real Time' data?",
+   opts:["Data that is perfectly instantaneous","Data that is several years old","Data collected in real time but arriving with a slight delay due to processing overhead","Data that is refreshed only monthly"],
+   ans:2,
+   exp:"<strong>Near Real Time</strong> means data is collected in real time but is slightly late in its arrival. For example, Twitter data collected in a lab and copied to analysis systems once every 5–10 minutes due to processing overhead."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"What are the two types of data ownership described in the book?",
+   opts:["Free and Paid","Public Data and Private/Proprietary Data","Internal and External","Structured and Unstructured"],
+   ans:1,
+   exp:"The two types are: <strong>Public Data</strong> (majority of Facebook/Twitter content, but governed by platform terms of use) and <strong>Private or Proprietary Data</strong> (social media content in a company's intranet with specific terms of use)."},
+
+  {section:"Chapter 1 — Seven Attributes of Data",
+   q:"Even when using public Twitter data, what must analysts be careful about?",
+   opts:["The age of Twitter users","Specific terms from Twitter that govern how tweets can be included or displayed on their own website and guidelines from each country","The file format of tweets","The server location of Twitter"],
+   ans:1,
+   exp:"Even with public Twitter data, users must adhere to <strong>Twitter's specific terms governing how tweets can be used/displayed</strong>, and also to guidelines provided by each country about the use and handling of public content."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"Why might news stories be valuable sources for social media analytics despite not directly reflecting customer sentiment?",
+   opts:["News stories are always unbiased","News sites often allow reader comments that can be mined, and news sentiment can be compared to public social media sentiment to measure the news article's impact","News stories contain structured data","News articles are always viral"],
+   ans:1,
+   exp:"News stories are valuable for two reasons: <strong>(1)</strong> Most news sites allow readers to leave comments that can be mined. <strong>(2)</strong> Analyzing news sentiment and comparing it to public perception helps gauge the article's impact on public opinion."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"According to the animal testing study cited in the book, what percentage of American adults considered animal testing 'morally wrong' in 2013?",
+   opts:["29%","12%","41%","54%"],
+   ans:2,
+   exp:"<strong>41%</strong> of American adults considered animal testing 'morally wrong' in 2013, up from 29% in 2001 — a rise that researchers attributed partly to the influence of social media from animal rights organizations."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"How is 'Social Media' defined in the textbook?",
+   opts:["Only platforms with more than 1 billion users","Interactions among people or groups where they create, share, and exchange information and ideas in an open and mostly public venue","Any website with user accounts","Platforms dedicated to video sharing only"],
+   ans:1,
+   exp:"<strong>Social media</strong> refers to the interactions among people or groups where they create, share, and exchange information and ideas in an open and mostly public venue — and also to internet-based tools that enhance sharing of information."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"What was Facebook's claimed number of active users as mentioned in the book?",
+   opts:["289 million","500 million","About 1.5 billion","Over 2 billion"],
+   ans:2,
+   exp:"The book mentions <strong>Facebook claiming about 1.5 billion active users</strong>, with the average user posting 90 pieces of content a month — totaling about 7.5 billion pieces of social content to potentially analyze per month."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"How many Twitter users were mentioned in the book?",
+   opts:["1.5 billion","Over 289 million","500 million","About 1 billion"],
+   ans:1,
+   exp:"The book states there were <strong>over 289 million Twitter users</strong> on the planet. Anything posted on Twitter is instantly available to all these users — creating an enormous amount of shareable, searchable information daily."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"According to the book, how much video does YouTube's over 1 billion users upload in a 60-day period compared to major US TV networks?",
+   opts:["Equal to what three major US TV networks created in 60 years","Less than what three networks created in 10 years","More video in 60 days than three major US TV networks created in 60 years","The same as what networks create in one year"],
+   ans:2,
+   exp:"YouTube's over 1 billion users upload <strong>more video content in a 60-day period than the three major US television networks have created in 60 years</strong> — highlighting the massive scale of user-generated video content."},
+
+  {section:"Chapter 1 — News & Social Media Types",
+   q:"PETA had approximately how many Facebook followers at the time of the animal testing study?",
+   opts:["About 130,000","About 1,700","More than 2 million","289 million"],
+   ans:2,
+   exp:"At the time of the study, <strong>PETA had more than 2 million followers on Facebook</strong> and nearly half a million on Twitter — compared to the Foundation for Biomedical Research's ~130,000 Facebook and ~1,700 Twitter followers."},
+
+  // ═══════════════════════════════════════════════════
+  // CHAPTER 2 — SEPARATING THE WHEAT FROM THE CHAFF
+  // ═══════════════════════════════════════════════════
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What does the metaphor 'separating the wheat from the chaff' mean in data analytics?",
+   opts:["Collecting as much data as possible","Distinguishing useful, relevant data from irrelevant, noisy data","Encrypting data for security","Converting unstructured data to structured data"],
+   ans:1,
+   exp:"The metaphor means <strong>distinguishing useful, relevant data (wheat) from irrelevant, noisy data (chaff)</strong>. Just as farmers separate grain from its useless husk, analysts must separate useful data from irrelevant content."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What is the opening quote of Chapter 2 by Robert Staughton Lynd?",
+   opts:["'Garbage in, garbage out'","'Knowledge is power, only if man knows what facts not to bother with'","'The right tool for the right job'","'Data is the new oil'"],
+   ans:1,
+   exp:"Chapter 2 opens with the quote: <strong>'Knowledge is power, only if man knows what facts not to bother with'</strong> — by Robert Staughton Lynd, emphasizing the importance of filtering irrelevant data."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"In statistics, what is true about larger sample sizes?",
+   opts:["They always guarantee accurate results regardless of relevance","The larger the sampling of data, the more accurate measurements will become — but diversity of opinion must be distinguished from separation of opinions on too many topics","Larger samples are always worse for qualitative studies","Larger samples eliminate the need for data cleaning"],
+   ans:1,
+   exp:"In statistics, <strong>larger samples generally produce more accurate measurements</strong>. However, the book clarifies this refers to diversity of opinion on a topic — not mixing opinions on too many unrelated topics."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"Why is a large sample size important for qualitative studies like text analytics?",
+   opts:["It reduces the cost of analysis","It reduces chances of discovery failure by broadening the range of possible data and forming a better picture for analysis","It eliminates the need for regular expressions","It makes data cleaning unnecessary"],
+   ans:1,
+   exp:"For qualitative studies (such as text analytics), <strong>a large sample size reduces chances of discovery failure</strong> by broadening the range of possible data and forming a better picture for analysis."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What is the house-building analogy used to explain the importance of data quality?",
+   opts:["A house with many rooms represents big data","Just as a solid foundation supports a house, quality data supports valid conclusions — weak data causes the analysis to crumble like a house with a poor foundation","A house with many windows represents data transparency","Just as paint covers flaws, analytics covers data errors"],
+   ans:1,
+   exp:"<strong>Like a house built on a solid foundation</strong>, data quality supports valid conclusions. If the data collected is wrong or erroneous, any conclusions drawn could fall apart — just as a house with weak cement in its foundation could crumble."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What is 'Casting a Net' in the context of data collection?",
+   opts:["Deleting all irrelevant data immediately","Starting with a large collection of data — the wider the search criteria, the more data hauled in for analysis, similar to a fisherman's wide net","Using a narrow, precise query to find exact data","Encrypting data before collection"],
+   ans:1,
+   exp:"<strong>Casting a Net</strong> means starting with a large collection of data. Like a fisherman's wide net, broader search criteria retrieve more data. But some retrieved data will be very relevant, some marginally useful, and some worthless ('chaff')."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What are the two schools of thought on data collection?",
+   opts:["Collect everything vs. collect nothing","(1) Gather with a very narrow focus and assume everything collected is relevant; (2) Gather as much as possible with a loose criteria, then cleanse the data","Collect structured data vs. collect unstructured data","Collect real-time data vs. collect historical data"],
+   ans:1,
+   exp:"The two schools are: <strong>(1)</strong> Narrow focus — assume everything collected is relevant. <strong>(2)</strong> Gather broadly with loose criteria, then cleanse by eliminating extraneous results. The authors recommend a middle ground."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What middle ground approach does the book recommend for data collection?",
+   opts:["Always use the narrowest possible search criteria","Start with a wide net, evaluate the collection results, modify the search criteria, and recast the net for a more intelligent sampling","Collect all data without any filtering","Use only one data source to avoid contradictions"],
+   ans:1,
+   exp:"The recommended middle ground is: <strong>Start with a wide net → evaluate results → modify search criteria → recast to retrieve a more intelligent sampling</strong>. This iterative approach balances quantity and relevance."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"In the web page visitor example (Table 2.1), what were the five hourly visit counts?",
+   opts:["1, 2, 3, 4, 5","5, 8, 3, 25, 6","10, 12, 15, 8, 11","3, 5, 7, 9, 11"],
+   ans:1,
+   exp:"The five hourly counts were <strong>5, 8, 3, 25, 6</strong>. The total was 47 visits over 5 hours, giving an average of 9 visits/hour. However, the value of 25 appeared to be an outlier that skewed the average."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What was the computed average web visits per hour including all 5 data points?",
+   opts:["5.5","9","7.5","6"],
+   ans:1,
+   exp:"Including all 5 hours: (5+8+3+25+6)/5 = 47/5 = <strong>9 web visits/hour</strong>. However, this was skewed by the outlier value of 25."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What was the more reasonable average web visits per hour after removing the outlier?",
+   opts:["9","7.5","5.5","6"],
+   ans:2,
+   exp:"After removing the outlier (25), the recalculated average was (5+8+3+6)/4 = 22/4 = <strong>5.5 web visits/hour</strong> — a more representative figure given the other data points."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What is the correct interpretation of removing the outlier (25) in the web visits example?",
+   opts:["Removing data we simply don't like or to make conclusions look better","Intelligently eliminating data we truly believe was captured in error or is not relevant to the topic","Always removing the highest value in a dataset","Removing all values above the average"],
+   ans:1,
+   exp:"The book is clear: this is about <strong>intelligently eliminating data believed to be captured in error</strong> — NOT about removing data you don't like or to manipulate conclusions. As Babbage said: errors using inadequate data are much less than using no data at all."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"What does the CAUTION box in Chapter 2 warn about?",
+   opts:["Never remove any data point under any circumstances","Do not misunderstand data removal — it's not about removing data you don't like, but about intelligently eliminating data truly believed to be captured in error or irrelevant","Always use the largest possible dataset","Avoid using regular expressions in data cleaning"],
+   ans:1,
+   exp:"The CAUTION box warns: <strong>Do not misunderstand data removal</strong>. It's not about removing data you don't like or to make conclusions look better — it's about intelligently eliminating data truly believed to be captured in error or irrelevant."},
+
+  {section:"Chapter 2 — Data Quality & Cleansing",
+   q:"In the Twitter 'Apple' example, which tweets (by number) were clearly irrelevant to Apple the corporation?",
+   opts:["Tweets 1, 3, and 5","Tweets 2, 4, and 6 only","Tweets 4, 6, and 7","All tweets were relevant"],
+   ans:2,
+   exp:"<strong>Tweets 4, 6, and 7</strong> had nothing to do with Apple the corporation and were completely irrelevant. Tweet 4 was about 'cinnamon apple' as affection; tweet 7 was about 'apple cinnamon candles'; tweet 6 referenced 'apple for the teacher.'"},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What is a 'Regular Expression'?",
+   opts:["A statistical formula for computing averages","A special text string for describing a search pattern used to indicate data to keep or discard","A programming language for databases","A type of structured data format"],
+   ans:1,
+   exp:"A <strong>regular expression</strong> is a special text string for describing a search pattern. When cleansing a dataset, it specifies which data to keep and which to discard — similar to wildcards in Microsoft Windows but more powerful."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What does the Windows command 'dir *.jpg' demonstrate about regular expressions?",
+   opts:["It demonstrates how to delete files","It shows how wildcards and regular expressions specify patterns — the * matches any filename, but the extension .jpg must match","It lists all files regardless of type","It converts files to JPEG format"],
+   ans:1,
+   exp:"'dir *.jpg' demonstrates pattern matching: the <strong>asterisk (*) matches any filename</strong> but the extension must be .jpg. Regular expressions work similarly — specifying patterns to match (keep) or avoid (discard)."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What is the 'egrep' tool used for in data analysis?",
+   opts:["Encrypting data files","A Linux/Unix program (Extended Global Regular Expressions Print) that scans a file line by line and returns lines matching a given regular expression","A database management tool","A social media platform API"],
+   ans:1,
+   exp:"<strong>egrep</strong> stands for Extended Global Regular Expressions Print. It scans any specified file line by line and returns all lines containing a pattern matching a given regular expression — widely used by data scientists for text manipulation."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"In the egrep example, why did the command 'egrep -n 'ipad' tweets.txt' return no results?",
+   opts:["The file was empty","Because tweets used 'iPad' with capital letters, but the search was for lowercase 'ipad' — the command is case-sensitive by default","Because egrep doesn't work on tweet files","Because there were no tweets about iPad"],
+   ans:1,
+   exp:"The search returned no results because tweets used 'iPad' (with capital 'P') or 'IPad', but the search was for lowercase 'ipad'. By default, <strong>egrep is case-sensitive</strong>, so there was no exact match."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"Which egrep option makes the search case-insensitive?",
+   opts:["-n (line numbers)","-h (no filename prefix)","-i (ignore case)","-v (invert match)"],
+   ans:2,
+   exp:"The <strong>-i option</strong> of egrep indicates that case should be ignored, making the search case-insensitive. Using 'egrep -ni 'ipad' tweets.txt' matched all variations: ipad, iPad, IPad, IPAD."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What is 'CamelCase' and why is it relevant to regular expressions?",
+   opts:["A type of database structure","The practice of writing compound words where every word or abbreviation begins with a capital letter (e.g., iPhone, FedEx) — relevant because the same word can appear in multiple case formats","A method for cleaning data","A synonym for unstructured data"],
+   ans:1,
+   exp:"<strong>CamelCase</strong> is the practice of writing compound words where each word or abbreviation begins with a capital letter — like iPhone, iPad, FedEx, McDonald's. It's relevant because the same term can appear as 'ipad', 'iPad', 'IPad', requiring case-insensitive matching."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What problem occurs when using 'egrep 'ip' tweets.txt' instead of 'egrep 'ipad' tweets.txt'?",
+   opts:["It returns fewer results than needed","It inadvertently includes tweets about iPhone alongside iPad tweets, introducing irrelevant data","It returns no results","It only matches uppercase IP"],
+   ans:1,
+   exp:"Using 'ip' instead of 'ipad' <strong>inadvertently includes tweets about iPhone</strong> alongside iPad tweets. The filter is too broad — a simple example of how imprecise filtering introduces irrelevant data into your analysis."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What does the iterative cleansing process (Figure 2.5) involve?",
+   opts:["Collect data once and use it immediately","A cycle of: Obtain Raw Data → Understand Patterns → Cleanse Data → Refined Dataset, repeated as necessary","Delete all data and start over if errors are found","Use only one cleaning algorithm"],
+   ans:1,
+   exp:"The iterative cleansing process is: <strong>Obtain Raw Data → Understand Patterns in the Data → Cleanse Data → Refined Dataset</strong>, and repeat as necessary. Even with iterations, perfection may never be achieved."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"In the 'It's Not What You Say but WHERE You Say It' section, what was the problem with searching for 'sapphire'?",
+   opts:["The search term was too long","The word 'sapphire' refers to multiple things (the gem, the liquor, the color, etc.) beyond just the 'Sapphire Now' conference, requiring context-based filtering","Sapphire is not a searchable term on Twitter","The search returned too few results"],
+   ans:1,
+   exp:"Searching for 'sapphire' returned results about the <strong>gem, the liquor, and the color</strong> — not just the 'Sapphire Now' technology conference. This illustrates that words must be filtered by context, not just by keyword."},
+
+  {section:"Chapter 2 — Regular Expressions",
+   q:"What egrep command pattern was used to find tweets containing BOTH 'apple' AND 'ipad'?",
+   opts:["egrep 'apple+ipad' tweets.txt","egrep -inh '(apple).*(ipad)' tweets.txt","egrep -v 'apple' tweets.txt","egrep 'apple' AND 'ipad' tweets.txt"],
+   ans:1,
+   exp:"The command was <strong>'egrep -inh '(apple).*(ipad)' tweets.txt'</strong>. The pattern (apple).*(ipad) matches lines containing 'apple' followed by any characters and then 'ipad' — filtering for Apple-the-corporation iPad context."},
+
+  // ═══════════════════════════════════════════════════
+  // MIXED CONCEPTUAL QUESTIONS
+  // ═══════════════════════════════════════════════════
+  {section:"Conceptual & Applied Questions",
+   q:"Which level of the Value Pyramid would the statement 'There is a lot of conversation happening in the marketplace about our new product, related products, and competitors' products' represent?",
+   opts:["Filtered Data","Information","Noisy Data","Knowledge"],
+   ans:2,
+   exp:"This represents <strong>Noisy Data</strong> — the broadest, most unfiltered level. It captures all conversation without focus, making it the starting point before filtering and processing."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Which level of the Value Pyramid would the statement 'There is a lot of conversation about our new product' represent?",
+   opts:["Noisy Data","Filtered Data","Knowledge","Wisdom"],
+   ans:1,
+   exp:"This represents <strong>Filtered Data</strong> — the data has been narrowed to focus specifically on 'our new product' rather than the broad marketplace, removing the noise of competitor and related product chatter."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Which level of the Value Pyramid would the statement 'The conversation about our product peaked during announcements but tapered off quickly afterward' represent?",
+   opts:["Noisy Data","Filtered Data","Information","Wisdom"],
+   ans:2,
+   exp:"This represents <strong>Information</strong> — the data has been processed and organized to reveal a meaningful pattern (conversation peaks and drops around events), conveying a new insight beyond raw data."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Which level of the Value Pyramid would the statement 'The majority of conversation is generated by our own marketing messages — the marketplace isn't engaging with it' represent?",
+   opts:["Filtered Data","Information","Knowledge","Wisdom"],
+   ans:2,
+   exp:"This represents <strong>Knowledge</strong> — we now have familiarity with the situation gained through analysis: understanding that the marketplace is not organically picking up and engaging with the product message."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Which level of the Value Pyramid would the statement 'Our marketing campaign for this particular brand of machines is really not working' represent?",
+   opts:["Information","Knowledge","Filtered Data","Wisdom"],
+   ans:1,
+   exp:"This represents <strong>Wisdom</strong> — the apex of the pyramid. It's actionable insight combining data-derived knowledge with judgment: the marketing campaign is failing and action should be taken."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"A company surveys customers with multiple-choice questions. The answers to those questions are best classified as:",
+   opts:["Unstructured data","Structured data","Noisy data","Near real-time data"],
+   ans:1,
+   exp:"Multiple-choice survey answers are <strong>structured data</strong> — the questions are known, the possible answers are predefined, and the data can be organized in a relational database with consistent columns and rows."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"A collection of customer comments left on a news article about a product launch is best classified as:",
+   opts:["Structured data","Noisy Data that may contain unstructured content","Data at Rest only","Proprietary data"],
+   ans:1,
+   exp:"Customer comments on a news article are <strong>unstructured data</strong> (and likely noisy). We don't know ahead of time what format or content the comments will take — they're free-form text that must be processed to extract meaning."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Analyzing Twitter data to understand sentiment during a live U.S. presidential debate is an example of analyzing:",
+   opts:["Data at Rest","Structured data","Data in Motion","Proprietary data"],
+   ans:2,
+   exp:"This is <strong>Data in Motion</strong> — real-time data created continuously and constantly during the debate. The data is actively being generated as the event unfolds, requiring real-time or near real-time analysis."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Analyzing tweets from before the 2011 Academy Awards to determine which movie was most popular is an example of analyzing:",
+   opts:["Data in Motion","Data at Rest","Near Real Time data","Structured data"],
+   ans:1,
+   exp:"This is <strong>Data at Rest</strong> — the tweets already exist and aren't changing. The analysis can be done at one's own pace because the content was already created before the analysis begins."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Why is starting from a 'cleaner' or more focused data source better than starting from a noisy one?",
+   opts:["Because cleaner data is always smaller","Starting from a more focused data source tends to produce more accurate results in a shorter time frame","Because noisy data cannot be cleaned","Because cleaning data is technically impossible"],
+   ans:1,
+   exp:"The book notes that starting from a <strong>'cleaner' or more focused data source tends to produce more accurate results in a shorter time frame</strong> — even though some argue that analytics software should sort out the relevant from the irrelevant."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"What does the book suggest about the relationship between visual content and brand analytics?",
+   opts:["Visual content is irrelevant to social media analytics","As platforms emphasize photos linked to purchasing opportunities, brands need to measure visual content as a form of 'word of mouth' marketing","Visual content only matters for video platforms","Brands should avoid visual content analysis"],
+   ans:1,
+   exp:"The book cites Kyle Wong's Forbes article stating that as more social media platforms emphasize photos linked to purchasing opportunities, <strong>brands will need to measure visual content as a form of 'word of mouth' marketing</strong>."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"A researcher wants to understand discussions about 'Sapphire Now' (a tech conference) on Twitter. They search only for 'sapphire.' What is the main problem?",
+   opts:["There are not enough tweets about sapphire","The search will also return tweets about sapphire the gem, the liquor, and the color — requiring context-based filtering to isolate conference-related content","Twitter doesn't allow searching for conference names","The word 'sapphire' is too long for Twitter's search"],
+   ans:1,
+   exp:"The search will return <strong>tweets about sapphire the gem, liquor, and color</strong> — not just the conference. This illustrates that data must be filtered not just by keyword but by context (i.e., sapphire in the context of technology)."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"What is the correct interpretation of 'Data in the public domain' versus 'Private/Proprietary Data'?",
+   opts:["Public data has no restrictions; private data requires payment","Public data (like Twitter/Facebook posts) is accessible but governed by platform terms; private/proprietary data (like intranet content) has specific terms of use","Public data is always more accurate","Private data is always structured"],
+   ans:1,
+   exp:"<strong>Public data</strong> (Twitter, Facebook) is accessible but governed by platform terms of use and country guidelines. <strong>Private/proprietary data</strong> (company intranet content) is either private or proprietary with specific terms of use."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"Why is 'near real-time' data often a more practical choice than instantaneously real-time data?",
+   opts:["Near real-time is always more accurate","Being able to access instantaneous data requires a significant investment in storage and computing capacity; near real-time serves the purpose at significantly lower cost","Near real-time data is always free","Instantaneous data is impossible to collect"],
+   ans:1,
+   exp:"<strong>Near real-time data serves the purpose at significantly lower cost</strong>. Accessing truly instantaneous data requires major investment in storage and computing capacity — making near real-time a practical, cost-effective alternative."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"What do outliers in a dataset represent and how should they be handled?",
+   opts:["Outliers are always valuable and should be kept","Outliers are data points that are quite different from the rest; they should be intelligently evaluated — if truly captured in error or irrelevant, they may be removed to produce more accurate results","Outliers should always be removed automatically","Outliers indicate data corruption and the dataset must be discarded"],
+   ans:1,
+   exp:"<strong>Outliers</strong> are data points significantly different from the rest (like the '25' in the web visits example). They should be <strong>intelligently evaluated</strong> — removed only if truly believed to be captured in error, not simply because we don't like them."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"The 'Value Pyramid' is described as having 'Value' increasing in which direction?",
+   opts:["From top to bottom","From left to right","From bottom to top","Value stays constant throughout"],
+   ans:2,
+   exp:"Value increases <strong>from bottom to top</strong> of the pyramid. Noisy Data (bottom) has the least value; Wisdom (top) has the greatest value. Processing and refining data at each level adds value."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"According to the book, what is the goal of data identification activities (Figure 1.2)?",
+   opts:["To collect as much data as possible without filtering","To start with all available data on a topic, refine it by including only relevant data, then organize it to identify information","To immediately delete noisy data","To convert all data to structured format"],
+   ans:1,
+   exp:"The goal is a three-step process: <strong>(1) Start with all available data on a topic → (2) Refine the data set by including only what you want to focus on → (3) Organize data to identify information</strong> and meaningful insights."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"What Charles Babbage quote opens Chapter 1 and what does it illustrate?",
+   opts:["'Knowledge is power'","'On two occasions I have been asked if you put wrong figures into the machine, will the right answers come out?' — illustrating that expecting good results from wrong input is logically absurd","'Data is the foundation of wisdom'","'Always check your sources'"],
+   ans:1,
+   exp:"Babbage's quote: <strong>'On two occasions I have been asked…if you put into the machine wrong figures, will the right answers come out?'</strong> He couldn't comprehend the confusion of ideas behind such a question — illustrating that correct output requires correct input."},
+
+  {section:"Conceptual & Applied Questions",
+   q:"A social media analyst is studying 'apple' on Twitter and finds tweets about Apple the company, the fruit, and as an affectionate term. This illustrates which key challenge?",
+   opts:["Data is always relevant regardless of context","A single keyword can appear in multiple contexts requiring context-based filtering, not just keyword matching","All tweets about 'apple' are useful for corporate analysis","Twitter doesn't allow searching by keyword"],
+   ans:1,
+   exp:"This illustrates that <strong>keywords appear in multiple contexts</strong>. 'Apple' refers to the corporation, the fruit, and affection. Analysts must filter by context (e.g., apple + ipad) to isolate the relevant meaning for the specific analysis."},
+
+  // ═══════════════════════════════════════════════════
+  // ADDITIONAL DEEP QUESTIONS
+  // ═══════════════════════════════════════════════════
+  {section:"Deep Understanding Questions",
+   q:"What is the primary reason the 'data identification phase' is considered critical before beginning any analysis?",
+   opts:["It reduces the file size of datasets","Selecting the 'right' data will have a positive effect on overall conclusions and insights — wrong data leads to wrong results (garbage in, garbage out)","It makes analysis software run faster","It eliminates the need for regular expressions"],
+   ans:1,
+   exp:"The data identification phase is critical because <strong>selecting the 'right' data positively affects overall conclusions and insights</strong>. Wrong data produces wrong results — the core of the garbage-in, garbage-out principle."},
+
+  {section:"Deep Understanding Questions",
+   q:"What is the difference between 'Information' and 'Knowledge' in the Value Pyramid?",
+   opts:["They are the same concept","Information is processed data that is meaningful; Knowledge is familiarity gained through experience that allows better decision-making","Knowledge comes before Information in the pyramid","Information is higher value than Knowledge"],
+   ans:1,
+   exp:"<strong>Information</strong> is data processed to be meaningful. <strong>Knowledge</strong> is the next level — familiarity gained through experience and association that allows making better decisions based on the facts presented."},
+
+  {section:"Deep Understanding Questions",
+   q:"Why might grouping all data about Malala without considering time lead to biased results?",
+   opts:["Time data is irrelevant to social media analysis","The dataset might be biased toward her as a 'hero' (if conversation was largest when she was nominated for Nobel Prize) or as a 'villain' (if the initial outcry dominated) — making time a critical variable","Social media data never changes over time","Time analysis requires structured data only"],
+   ans:1,
+   exp:"Without time consideration, the dataset could be <strong>biased toward 'hero' or 'villain'</strong> depending on which time period had more conversation volume. Time is essential to understand how public perception evolved, not just what the overall sentiment is."},
+
+  {section:"Deep Understanding Questions",
+   q:"What challenge does the 'Region' attribute present when a native South African blogs from a website in the United Kingdom?",
+   opts:["No challenge — region is easy to determine","The blog's server is in the UK, so the question becomes: can one easily identify the blog author as South African? This makes geographic origin ambiguous","The author's content would automatically be excluded","South African bloggers cannot post from the UK"],
+   ans:1,
+   exp:"When a native South African blogs from a UK-based site, the question becomes: <strong>can one easily identify that blog author as South African?</strong> This ambiguity makes regional filtering complex — server location ≠ author's origin."},
+
+  {section:"Deep Understanding Questions",
+   q:"How does the book define the relationship between 'data,' 'information,' 'knowledge,' and 'wisdom'?",
+   opts:["They are all the same thing described differently","Data is the lowest level of abstraction; processing it produces Information; familiarity with Information produces Knowledge; applying Knowledge with experience and insight produces Wisdom","Wisdom is the starting point, leading to data collection","They exist independently with no hierarchical relationship"],
+   ans:1,
+   exp:"The hierarchy: <strong>Data</strong> (lowest abstraction) → processed into <strong>Information</strong> (meaningful) → familiarity leads to <strong>Knowledge</strong> → applied with experience and insight produces <strong>Wisdom</strong> (highest value, actionable)."},
+
+  {section:"Deep Understanding Questions",
+   q:"When would it be appropriate to include data from three years ago in your analysis?",
+   opts:["Never — old data is always irrelevant","When you want to analyze sentiment toward a subject over time (e.g., has public perception changed?) — longitudinal analysis requires historical data","Always — historical data improves accuracy","Only when no current data is available"],
+   ans:1,
+   exp:"Historical data is appropriate when conducting <strong>longitudinal analysis</strong> — studying how something (like public perception of Malala) has changed over time. If you only want current sentiment, old data may introduce bias."},
+
+  {section:"Deep Understanding Questions",
+   q:"Why is the book's statement 'the best conclusions are only as good as the data we start with' fundamentally important?",
+   opts:["It means analytics software can fix bad data","It reinforces the garbage-in, garbage-out principle — the entire analytical process depends on starting with relevant, quality data","It suggests conclusions are always uncertain","It means we should always use the largest possible dataset"],
+   ans:1,
+   exp:"This statement reinforces <strong>garbage-in, garbage-out</strong>: no matter how sophisticated the analytics, the conclusions will only be as good (accurate/meaningful) as the data you start with. Data quality is the foundation of all valid insights."},
+
+  {section:"Deep Understanding Questions",
+   q:"What does the Montgomery Scott (Star Trek) quote 'The right tool for the right job' mean in the context of data analysis?",
+   opts:["Use the most expensive analytics software","Ensure you have the right data source for the right research question — not just any data, but the correct data","Use Python for all data analysis","Always use Twitter as your primary data source"],
+   ans:1,
+   exp:"Just as an engineer uses the right tool for the right job, <strong>analysts must use the right data source for the right research question</strong>. This directly connects to the need to identify and select appropriate data sources rather than using whatever is available."},
+
+  {section:"Deep Understanding Questions",
+   q:"What is the significance of the PETA vs. Foundation for Biomedical Research social media comparison in the book?",
+   opts:["It shows that animal testing is wrong","It demonstrates how a stronger social media presence (PETA with millions of followers vs. ~130,000 for FBR) may effectively spread messages and shift public opinion — especially among young people","It proves that Twitter is more important than Facebook","It shows that social media has no real impact on public opinion"],
+   ans:1,
+   exp:"The comparison demonstrates that <strong>organizations with a stronger social media presence</strong> (PETA: 2M+ Facebook, 500K+ Twitter) may more effectively get their message out — especially among young people — potentially contributing to the decline in support for animal testing."},
+
+  {section:"Deep Understanding Questions",
+   q:"In the data cleansing iterative process, why can we 'never get it 100% perfect'?",
+   opts:["Because analytics software always makes errors","Because social media data by definition has a lot of noise, and even iterative cleaning may not eliminate all irrelevant content perfectly","Because regular expressions don't work on all data","Because data at rest cannot be cleaned"],
+   ans:1,
+   exp:"<strong>Social media data, by definition, has a lot of noise</strong>. Even with multiple iterations of data cleansing, some irrelevant content may remain and some relevant content may be accidentally removed. The goal is to maximize relevance, not achieve perfection."},
+
+  {section:"Deep Understanding Questions",
+   q:"What does 'maximizing the amount of data while not sacrificing quality (or relevance)' mean?",
+   opts:["Collect everything and use it all","Find the appropriate sample size that is large enough to be representative and limit outlier influence, while keeping data relevant to the topic being analyzed","Use only the smallest possible dataset","Avoid collecting data from social media"],
+   ans:1,
+   exp:"The balance means: <strong>large enough sample to be representative and minimize outlier influence</strong> (for statistical validity) while ensuring data is <strong>relevant to the specific topic</strong> (to avoid introducing noise that skews results)."},
+
+  {section:"Deep Understanding Questions",
+   q:"What is the role of 'preprocessing' in handling audio/video social media content for text analytics?",
+   opts:["It converts structured data to unstructured data","It transcribes audio/video content into text (data augmentation), allowing it to be treated like regular unstructured text data from platforms like Twitter or LinkedIn","It removes all audio/video content from analysis","It compresses video files for storage"],
+   ans:1,
+   exp:"<strong>Preprocessing (data augmentation)</strong> transcribes audio/video content into text. This allows off-the-cuff conference comments or video content to be analyzed using the same text analytics techniques as Twitter or Facebook posts."},
+
+  {section:"Deep Understanding Questions",
+   q:"What lesson does the 'Apple' Twitter search example teach about designing search queries?",
+   opts:["Always search for the full company name","A search term must be specific enough to avoid ambiguity (Apple as company vs. fruit vs. affection) — broader or shorter patterns introduce irrelevant data","Never use social media data for corporate research","Use only structured data for brand analysis"],
+   ans:1,
+   exp:"The Apple example teaches that <strong>search queries must be specific enough to capture the intended meaning</strong>. A single word like 'apple' is too ambiguous — combining 'apple' with 'ipad' provides context and filters out unrelated uses of the word."},
+
+  {section:"Deep Understanding Questions",
+   q:"How did the book describe the concept of 'discussion forums, blogs, wikis, and microblogs' as data sources?",
+   opts:["These are unreliable sources that should be avoided","From a social media perspective, there is nothing better than these sites — people express their feelings, anxieties, and joys 24/7, providing the 'true voice of a customer'","These sources only provide structured data","These platforms are only useful for marketing analysis"],
+   ans:1,
+   exp:"The book states: from a social media perspective, <strong>'there is nothing better than social media sites where people express their feelings, anxieties, and joys 24 hours a day, 7 days a week'</strong> — representing the authentic, unfiltered voice of the customer."},
+
+  {section:"Deep Understanding Questions",
+   q:"What does Figure 1.2 (Goal of Data Identification Activities) show as the three main steps?",
+   opts:["Collect, Store, Publish","Start with all available data on a topic → Refine dataset by including only relevant data → Organize data to identify information","Search, Analyze, Report","Define, Collect, Visualize"],
+   ans:1,
+   exp:"Figure 1.2 shows: <strong>(1) Start with all available data on a given topic → (2) Refine the data set by including data we want to focus on → (3) Organize data to identify information</strong>. Each step narrows focus and adds value."},
+
+  {section:"Deep Understanding Questions",
+   q:"What was the main challenge the book's authors faced when researching 'Sapphire Now' on Twitter, and how did they resolve it?",
+   opts:["They couldn't access Twitter's API","They initially searched for 'sapphire' and got too many unrelated results; they resolved it by using context-based filtering — looking for 'sapphire' in the context of technology","They didn't have enough data to analyze","They used the wrong regular expression syntax"],
+   ans:1,
+   exp:"They searched for 'sapphire' and got tweets about the gem, liquor, and color. Resolution: <strong>filter by context</strong> — look for 'sapphire' used in the context of technology, not just any mention of the word. Context is as important as the keyword."},
+
+  {section:"Deep Understanding Questions",
+   q:"What is the significance of Facebook's average user posting 90 pieces of content per month?",
+   opts:["It shows Facebook is too large to analyze","Combined with 1.5 billion users, this generates about 7.5 billion pieces of social content per month to potentially analyze — highlighting both the opportunity and challenge of social media analytics scale","It means only 90 pieces per user matter","It demonstrates that Facebook is the only useful data source"],
+   ans:1,
+   exp:"1.5 billion users × 90 pieces/month = <strong>~7.5 billion pieces of social content per month</strong>. This enormous scale highlights both the unprecedented opportunity (rich data) and the challenge (noise, relevance, processing) of social media analytics."},
+
+  {section:"Deep Understanding Questions",
+   q:"What specific advice does the book give about not spending too much time 'sorting through the garbage'?",
+   opts:["All garbage data should be analyzed to find hidden value","While 'diamonds may be in the garbage,' the question is whether the value of searching through all the noise is worth the value derived — suggesting it's better to start with cleaner data","Always analyze all data regardless of relevance","Use AI to automatically sort all garbage data"],
+   ans:1,
+   exp:"The book cautions: while <strong>'diamonds may be there' in the garbage data</strong>, analysts should ask whether 'the value spent on the search is worth the value derived.' Starting with cleaner data is generally more efficient than mining through large amounts of noise."},
+
+  {section:"Deep Understanding Questions",
+   q:"Why is it important to test the effect of time windows in sentiment analysis of public figures?",
+   opts:["Time windows don't affect sentiment analysis","Different time windows capture different events (Nobel nomination vs. initial attack) which could create opposite sentiment pictures — making time window selection a critical analytical decision","All time windows produce the same results","Only the most recent data matters"],
+   ans:1,
+   exp:"Time window selection is critical because different periods capture different events with potentially <strong>opposite sentiment</strong>. Malala's Nobel nomination period might show overwhelming positivity, while the initial attack period might show mixed reactions — grouping them all creates a misleading picture."},
+
+  // ═══════════════════════════════════════════════════
+  // FINAL BATCH — EXAM-STYLE SCENARIO QUESTIONS
+  // ═══════════════════════════════════════════════════
+  {section:"Exam Scenario Questions",
+   q:"A company wants to understand customer sentiment about their new smartphone model. They collect tweets containing only the word 'phone.' What is the main risk?",
+   opts:["Too few tweets will be collected","The term 'phone' is too broad and will collect tweets about competitors' phones, landlines, and unrelated phone discussions — introducing chaff","All phone-related tweets are relevant","Twitter only shows the company's own tweets"],
+   ans:1,
+   exp:"Searching for only 'phone' is <strong>too broad</strong> — it introduces tweets about any phone (competitors, landlines, unrelated discussions). The analyst should use more specific terms like the smartphone's model name combined with 'phone' to reduce chaff."},
+
+  {section:"Exam Scenario Questions",
+   q:"A researcher studying 'clean water in South Africa' collects all English-language social media data globally. What important attribute are they ignoring?",
+   opts:["Language","Ownership","Region — they should filter to include primarily content from or about South Africa, not all global English content","Type of Content"],
+   ans:2,
+   exp:"They are ignoring <strong>Region</strong>. If the goal is understanding issues associated with clean water specifically in South Africa, data should come from that region (or specifically mention South Africa) — not all English-language global content."},
+
+  {section:"Exam Scenario Questions",
+   q:"An analyst wants to track real-time public reaction during a company's live product launch event. Which type of data and venue should they focus on?",
+   opts:["Data at Rest from LinkedIn","Data in Motion from microblogging platforms like Twitter","Private proprietary data from the company's intranet","Historical newspaper archives"],
+   ans:1,
+   exp:"They should focus on <strong>Data in Motion from Twitter</strong> (a microblogging platform). Twitter provides real-time reactions during live events — data is continuously generated as the launch progresses, making it ideal for live event analysis."},
+
+  {section:"Exam Scenario Questions",
+   q:"A data analyst uses the egrep command 'egrep 'apple' tweets.txt' and gets 1,000 results. After reviewing a sample, they find 40% are about apple the fruit. What should they do next?",
+   opts:["Use all 1,000 results as they are","Add a second condition to the regular expression (e.g., combining 'apple' with 'ipad' or 'iPhone') to filter out fruit-related tweets — part of the iterative cleansing process","Delete all 1,000 results and start over","Accept the 40% noise as acceptable error"],
+   ans:1,
+   exp:"This is the <strong>iterative cleansing process</strong> in action. The analyst should refine the regular expression (e.g., require 'apple' AND 'ipad' or 'iPhone') to filter out fruit-related tweets. Data cleansing is iterative — the first pass rarely achieves perfect relevance."},
+
+  {section:"Exam Scenario Questions",
+   q:"A team collecting data on 'Coke vs. Pepsi mentions in French and English media' argues about whether to include French content. When does language NOT matter?",
+   opts:["Language never matters in analytics","If the goal is only counting total mentions (not analyzing sentiment), French and English mentions can both be counted regardless of language","French data should always be excluded","Language always determines data quality"],
+   ans:1,
+   exp:"If the objective is <strong>counting mentions only</strong> (not sentiment), the exact language doesn't matter much — a Coke mention in French counts the same as one in English. But for <strong>sentiment analysis</strong>, language becomes critical because of language-specific sentiment dictionaries."},
+
+  {section:"Exam Scenario Questions",
+   q:"An analyst collects data from a company's intranet social network about internal product feedback. How should this data be classified?",
+   opts:["Public Data","Near Real Time Data","Private or Proprietary Data with specific terms of use","Unstructured Data at Rest"],
+   ans:2,
+   exp:"Content generated in a <strong>company's intranet</strong> should be considered <strong>Private or Proprietary Data</strong>. There are specific terms of use for this data, and it is not public data like Twitter or Facebook posts."},
+
+  {section:"Exam Scenario Questions",
+   q:"A researcher is analyzing how public perception of a brand changed between 2010 and 2020. Which data attribute is most relevant to their methodology?",
+   opts:["Structure","Ownership","Time — specifically using 'Data at Rest' across different time periods","Venue"],
+   ans:2,
+   exp:"<strong>Time</strong> is the most relevant attribute. The researcher needs to define specific time windows (2010–2020) and use Data at Rest (historical data) to compare sentiment across periods to understand how perception evolved over the decade."},
+
+  {section:"Exam Scenario Questions",
+   q:"A company's legal team discovers that a vendor is scraping their Facebook page data and using it for analysis without checking platform terms. What principle from the book does this violate?",
+   opts:["The 'garbage in, garbage out' principle","The requirement that even public data users must adhere to specific terms from the platform (e.g., Twitter's terms) and guidelines from each country about use of public content","The data at rest principle","The data augmentation principle"],
+   ans:1,
+   exp:"This violates the principle that <strong>even public data has specific terms defining proper use</strong>. Users must adhere to platform-specific terms of use AND country-specific guidelines about the use and handling of public content."},
+
+  {section:"Exam Scenario Questions",
+   q:"After running egrep on a tweet dataset, a researcher finds that tweet #3 (a retweet of tweet #1) contains the same iPad information. Should both be included?",
+   opts:["No — only original tweets should ever be included","This depends on the research question — if studying original discussions, duplicates may be removed; if studying reach or virality, retweets are valuable data points","All retweets must be excluded by law","Retweets are automatically excluded by egrep"],
+   ans:1,
+   exp:"Whether to include retweets <strong>depends on the research question</strong>. Studying original discussions → consider removing duplicates. Studying viral reach → retweets are valuable. This illustrates that Step 2 (Whose comments?) affects how data is treated."},
+
+  {section:"Exam Scenario Questions",
+   q:"A researcher gathers 10,000 tweets about 'organic food' from worldwide users over 3 years. They want to understand current (past 6-month) U.S. consumer sentiment. What attributes must they filter by?",
+   opts:["Only Language","Region (United States only) AND Time (past 6 months only) AND Language (English)","Type of content only","Ownership of data only"],
+   ans:1,
+   exp:"They must filter by: <strong>Region</strong> (U.S. only), <strong>Time</strong> (past 6 months — discarding older data), and likely <strong>Language</strong> (English for sentiment analysis). All three attributes directly impact the relevance and accuracy of results."},
+
+  {section:"Exam Scenario Questions",
+   q:"A data scientist says: 'Our analytics software is so advanced it can sort relevant from irrelevant automatically — data quality doesn't matter.' What does the book say about this?",
+   opts:["The book agrees completely","While others argue that analytics software should sort the relevant from the irrelevant, starting from a cleaner/more focused data source tends to produce more accurate results in a shorter time frame","The book says only structured data needs quality control","The book says advanced software eliminates all data quality concerns"],
+   ans:1,
+   exp:"The book acknowledges this argument but counters: <strong>'starting from a cleaner or more focused data source tends to produce more accurate results in a shorter time frame'</strong>. Even with advanced software, data quality remains the foundation of good analytics."},
+
+  {section:"Exam Scenario Questions",
+   q:"What is the correct approach when a researcher first runs 'egrep 'ipad' tweets.txt' and gets no results, then runs 'egrep 'IPad' tweets.txt' and gets 2 results?",
+   opts:["Stop here — 2 results is enough","Recognize that data cleansing is iterative — run 'egrep -ni 'ipad' tweets.txt' to catch all case variations (iPad, IPad, IPAD, ipad) and get the complete dataset","Delete the file and collect new data","Accept zero results from the first query as definitive"],
+   ans:1,
+   exp:"The correct next step is to <strong>use the -i option</strong> for case-insensitive matching: 'egrep -ni 'ipad' tweets.txt'. This captures all variations (iPad, IPad, IPAD, ipad) in one query — demonstrating the iterative nature of data cleansing."},
+
+  {section:"Exam Scenario Questions",
+   q:"A team analyzing consumer behavior finds a web traffic spike (25 visits/hour) among mostly 5-6 visits/hour patterns. What should they conclude?",
+   opts:["The spike is definitely an error and must be deleted","The spike is an outlier that should be investigated — it may be correct (perhaps due to a marketing campaign that hour) or it may be captured in error; intelligent evaluation is required before deciding","All data points must be kept regardless","Statistics always require removing outliers"],
+   ans:1,
+   exp:"The book emphasizes <strong>intelligent evaluation</strong>: the spike may be correct (a campaign, a viral share) OR captured in error. The analyst must investigate before deciding — never remove outliers automatically, and never keep them blindly if they're clearly erroneous."},
+
+  {section:"Exam Scenario Questions",
+   q:"Which combination of data attributes would a researcher need to define to study 'French-speaking Canadians' sentiment about a new product launch in the past 30 days'?",
+   opts:["Structure and Ownership","Language (French), Region (Canada), Type of Content (social media), Time (past 30 days), and Venue (relevant social platforms)","Venue and Ownership only","Structure and Time only"],
+   ans:1,
+   exp:"This requires defining: <strong>Language</strong> (French), <strong>Region</strong> (Canada), <strong>Type of Content</strong> (social media posts), <strong>Time</strong> (past 30 days), and <strong>Venue</strong> (relevant platforms like Facebook/Twitter). Multiple attributes work together to identify the right data subset."},
+
+  {section:"Exam Scenario Questions",
+   q:"What does the book mean when it says data identification is 'Step 1' in the data analysis process?",
+   opts:["It's an optional preliminary step","Data identification — selecting the right content, source, time window, and data owner — must happen first because all subsequent analysis quality depends on starting with the right data","It's the final step after analysis","Step 1 refers to collecting all available data without filtering"],
+   ans:1,
+   exp:"Data identification is <strong>Step 1 because all subsequent analysis depends on it</strong>. Selecting the right content (Step 1), the right voices (Step 2), and the right time window (Step 3) determines whether the entire analysis will be valid — garbage in, garbage out."},
+
+  {section:"Exam Scenario Questions",
+   q:"If you are analyzing discussions about 'Social Business' in English about IBM and 5 competitors, which step of the data identification process does this represent?",
+   opts:["Step 3 — Time window","Step 1 — What content are we interested in? (refined to specific language, topic, and entities)","Step 2 — Whose comments are we interested in?","This is not part of the data identification process"],
+   ans:1,
+   exp:"This represents <strong>Step 1 — What content are we interested in?</strong> — specifically refined to: Social Business topic, English language, focused on IBM and 5 predefined competitors. This is the 'refined data set' stage from Figure 1.2."},
+
+  {section:"Exam Scenario Questions",
+   q:"A researcher wants to exclude comments from known Al Qaeda supporters when studying public reaction to Malala. Which step of the data identification process does this represent?",
+   opts:["Step 1 — What content?","Step 3 — What time window?","Step 2 — Whose comments are we interested in? (filtering for bias by source)","This is not part of the data identification process"],
+   ans:2,
+   exp:"Excluding Al Qaeda supporters' comments represents <strong>Step 2 — Whose comments are we interested in?</strong> This step considers bias by source — filtering out commenters known to have strong negative or positive bias regarding the subject of study."},
+
+  {section:"Exam Scenario Questions",
+   q:"A news article published a negative story about a product. Before the article, social media sentiment was positive; after, it turned negative. What analytical insight does this provide?",
+   opts:["The product quality changed","The news article likely contributed to the change of heart — demonstrating how tracking sentiment over time reveals what news services can change public perception","Sentiment analysis is unreliable","Social media sentiment is never affected by news stories"],
+   ans:1,
+   exp:"By tracking sentiment <strong>before and after</strong> the news article, analysts can infer that the article contributed to the sentiment shift. This is 'a valuable piece of knowledge' — understanding which news services can change public perception of products/services."},
+
+  {section:"Exam Scenario Questions",
+   q:"What is the BEST definition of 'chaff' in the context of data analytics from the textbook?",
+   opts:["High-quality, relevant data","Irrelevant, noisy content collected alongside useful data that needs to be removed — like the husk of a grain that is separated from the edible seed","Structured data in a database","Data that is at rest"],
+   ans:1,
+   exp:"<strong>'Chaff'</strong> in data analytics refers to irrelevant content — like the husk (chaff) of a cereal grain that surrounds the edible seed (useful data). It is collected alongside useful data through broad searches and must be removed during the cleansing process."},
+
+  {section:"Exam Scenario Questions",
+   q:"What does Figure 2.5 (Iterative Cleansing Process) imply about data quality?",
+   opts:["Data is always perfect after one cleaning pass","Data cleansing is a repetitive process: Obtain Raw Data → Understand Patterns → Cleanse Data → Refined Dataset → Repeat as Necessary — and even then perfection may never be achieved","Data should never be cleaned","Only structured data needs cleaning"],
+   ans:1,
+   exp:"Figure 2.5 shows an <strong>iterative loop</strong>: Obtain Raw Data → Understand Patterns → Cleanse Data → Refined Dataset, with 'Repeat as Necessary' indicating the process cycles until satisfactory quality is achieved — acknowledging that 100% perfection is rarely possible."},
+
+  {section:"Exam Scenario Questions",
+   q:"In the book's context, what is the best analogy to describe the relationship between the Volume of Data collected and its Relevance?",
+   opts:["More volume always means more relevance","Like casting a fishing net: a wider net catches more fish (data) but also more debris (chaff) — the challenge is maximizing the fish caught while minimizing the debris hauled in","Less data always means more relevance","Volume and relevance are completely unrelated"],
+   ans:1,
+   exp:"The <strong>fisherman's net analogy</strong> perfectly captures this: a wider net catches more fish (data volume) but also more seaweed and debris (noise/chaff). The goal is to find the right net size and mesh that maximizes relevant catches while minimizing irrelevant haul."},
+];
+
+// ── STATE ──
+let answered = 0, correct = 0, wrong = 0;
+const TOTAL = ALL_QUESTIONS.length;
+
+// ── GROUP BY SECTION ──
+function groupBySections(qs) {
+  const map = {};
+  qs.forEach((q,i) => {
+    if(!map[q.section]) map[q.section]=[];
+    map[q.section].push({...q, originalIndex:i});
+  });
+  return map;
+}
+
+// ── BUILD UI ──
+function buildQuiz() {
+  const area = document.getElementById('quiz-area');
+  area.innerHTML = '';
+  const sections = groupBySections(ALL_QUESTIONS);
+  const letters = ['A','B','C','D'];
+
+  Object.entries(sections).forEach(([sec, qs]) => {
+    const title = document.createElement('div');
+    title.className = 'section-title';
+    title.textContent = sec;
+    area.appendChild(title);
+
+    qs.forEach(q => {
+      const idx = q.originalIndex;
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `card-${idx}`;
+
+      const optsHTML = q.opts.map((o,j) => `
+        <button class="opt" onclick="answer(${idx},${j})" id="opt-${idx}-${j}">
+          <span class="opt-letter">${letters[j]}</span>
+          <span>${o}</span>
+        </button>
+      `).join('');
+
+      card.innerHTML = `
+        <div class="q-meta">
+          <span class="q-num-badge">Q${idx+1} of ${TOTAL}</span>
+          <span class="q-tag">${sec.split('—')[1]?.trim()||''}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="opts">${optsHTML}</div>
+        <div class="expl" id="expl-${idx}">💡 ${q.exp}</div>
+      `;
+      area.appendChild(card);
+    });
+  });
+  updateBar();
+}
+
+function answer(qIdx, optIdx) {
+  const q = ALL_QUESTIONS[qIdx];
+  const card = document.getElementById(`card-${qIdx}`);
+  const btns = card.querySelectorAll('.opt');
+  btns.forEach(b => b.disabled = true);
+
+  const isCorrect = optIdx === q.ans;
+  answered++;
+  if(isCorrect) correct++; else wrong++;
+
+  btns.forEach((b,j) => {
+    if(j === q.ans) b.classList.add('is-correct');
+    else if(j === optIdx && !isCorrect) b.classList.add('is-wrong');
+    else b.classList.add('is-dim');
+  });
+
+  card.classList.add(isCorrect ? 'state-correct' : 'state-wrong');
+  document.getElementById(`expl-${qIdx}`).classList.add('show');
+  updateBar();
+
+  if(answered === TOTAL) setTimeout(showResult, 700);
+}
+
+function updateBar() {
+  const pct = Math.round((answered/TOTAL)*100);
+  document.getElementById('pbar').style.width = pct+'%';
+  document.getElementById('chip-total').textContent = `${answered} / ${TOTAL} answered`;
+  document.getElementById('chip-right').textContent = `✔ ${correct} correct`;
+  document.getElementById('chip-wrong').textContent = `✘ ${wrong} wrong`;
+  document.getElementById('chip-rem').textContent = `${TOTAL-answered} remaining`;
+}
+
+function showResult() {
+  const pct = Math.round((correct/TOTAL)*100);
+  let grade, msg;
+  if(pct>=90){grade='🏆 Excellent';msg='Outstanding performance! You are fully prepared for your midterm exam.';}
+  else if(pct>=75){grade='⭐ Very Good';msg='Great job! A quick review of your missed questions and you\'re exam-ready.';}
+  else if(pct>=60){grade='✔ Good';msg='Decent performance. Focus on reviewing the explanations for your incorrect answers.';}
+  else if(pct>=50){grade='📖 Average';msg='You know the basics. Review the chapters carefully before your exam tomorrow.';}
+  else{grade='⚠ Needs Work';msg='Spend tonight reviewing Chapters 1 & 2 thoroughly. Focus on key concepts and definitions.';}
+
+  const rb = document.getElementById('result-box');
+  document.getElementById('r-score').textContent = `${correct}/${TOTAL}`;
+  document.getElementById('r-grade').textContent = grade + ' — ' + pct + '%';
+  document.getElementById('r-correct').textContent = `✔ ${correct} Correct`;
+  document.getElementById('r-wrong').textContent = `✘ ${wrong} Wrong`;
+  document.getElementById('r-msg').textContent = msg;
+  rb.classList.add('show');
+  rb.scrollIntoView({behavior:'smooth'});
+}
+
+function restart() {
+  answered=0; correct=0; wrong=0;
+  document.getElementById('result-box').classList.remove('show');
+  buildQuiz();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
